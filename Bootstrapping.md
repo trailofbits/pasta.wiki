@@ -13,3 +13,5 @@ What does PASTA's bootstrap process do, and why do we do it?
 6. Replacing problematic methods, and providing better variants. Some methods are problematic, e.g. `FunctionDecl::getParameterSourceRange` or `FunctionDecl::getEllipsisLoc`. These are problematic because their results are often completely wrong, as they rely on `clang::SourceLocation`s possibly embedded in `clang::Type`s, which are deduplicated, and so could be based on far-away-in-the-past locations.
 
 7. Introducing new utility functions, e.g. `pasta::Type::SizeInBits`.
+
+8. Unify `clang::Type` and `clang::QualType` under a single type hierarchy in PASTA.
